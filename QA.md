@@ -1,5 +1,11 @@
 # Verification record — November 26, 2026
 
+## Aim-preview regression fix
+
+The user reported a large white tube blocking the court while holding aim. `CourtView.render` replaced each unit sphere's original 0.055 world-unit scale with a dimensionless 0.58–1.10 multiplier. The update now multiplies that pulse factor by the base radius, producing 0.0319–0.0605 world-unit markers. Preview visibility also explicitly requires active play and a ready shot. The save key, progress, controls, character, physics and SDK adapter are unchanged.
+
+`node aim-render-tests.mjs` executes the real render-update method with real Three.js transforms and a GPU-free render sink. It holds/drags aim for 240 frames and checks actual world radii, separated markers, release/non-play/flight cleanup and scale isolation. This is a renderer regression test, not a physical-phone or real-host test. Browser and public fix checks are recorded in the workspace delivery evidence.
+
 ## Automated
 
 55 game-specific physics/progression checks passed: complete nine-shot rounds on all six courts, achievable targets, actual changes in required aim on later angles, terminal guards, exactly one score per crossing, descending-only scoring, board reflection, in-flight checkpoint restoration, best-only star rewards and frame-step invariance.
