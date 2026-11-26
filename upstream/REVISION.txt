@@ -1,0 +1,5 @@
+https://github.com/zheyas/basketball_simulator
+5aad49a2537dc289c964961f53b667678b56547c
+Branch: develop
+Retrieved 2026-11-26
+MIT declaration: README.md final section. Original images are not bundled or reused.
